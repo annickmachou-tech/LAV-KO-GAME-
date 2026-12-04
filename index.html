@@ -312,6 +312,7 @@ addEventListener('keydown',ev=>{const k=ev.key.length==1?ev.key.toLowerCase():ev
 function tick(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(cur=='fight'&&p){upd(dt);draw()}requestAnimationFrame(tick)}requestAnimationFrame(tick);
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(n=='title')show('title');else if(n=='h')ent(1,0,0);else if(n=='r')ent(0,0,0);else if(b.textContent.includes('TOURNOI'))ent(1,1,0);else if(b.textContent.includes('ENTRA'))ent(0,0,1);else showSet()});
 $('#tp').innerHTML=[1,4,19].map((k,j)=>`<img class="${j==1?'c':''}" src="${PT[k]}">`).join('');bind($('#bt'),()=>inp.q.push('t'));document.addEventListener('pointerdown',ev=>{const el=ev.target.closest&&ev.target.closest('button,.t,.rc,#js');if(!el)return;el.classList.remove('pr');void el.offsetWidth;el.classList.add('pr');try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}},true);['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>setTimeout(()=>document.querySelectorAll('.pr').forEach(x=>x.classList.remove('pr')),160),true));$('#ex').onclick=()=>{$('#ov').style.display='none';show('title')};$('#snd').onclick=()=>{mute=!mute;$('#snd').textContent=mute?'🔇':'🔊'};
+</script>/body></html>
 <script>
   atOptions = {
     'key' : '529b66c468711a7aec9305b0017d111c',
@@ -323,4 +324,3 @@ $('#tp').innerHTML=[1,4,19].map((k,j)=>`<img class="${j==1?'c':''}" src="${PT[k]
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/529b66c468711a7aec9305b0017d111c"></script>
   
-</script>/body></html>
