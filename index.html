@@ -2,6 +2,11 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LAV KO</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0b10">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LAV KO"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 html,body{margin:0;height:100%;background:#000;color:#eee;font-family:system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 body{display:flex;align-items:center;justify-content:center}
@@ -77,6 +82,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .adslot{display:flex;flex-direction:column;align-items:center;margin-top:1.2em;min-height:6.5em}.adlab{font-size:.7em;color:#777;letter-spacing:.1em;margin-bottom:.3em}.adslot iframe{width:320px;height:50px;border:0;background:transparent;max-width:100%}
 #ov{overflow-y:auto}
 #pz{position:absolute;right:.8em;top:6.5em;width:3.4em;height:3.4em;border-radius:50%;background:#0008;border:.15em solid #666;color:#fff;font-size:1.2em;z-index:4;padding:0}#snd{right:5em}#ex{right:9.2em}#pz.pr{transform:scale(.88);filter:brightness(1.6)}
+#inst{position:absolute;top:.8em;right:.8em;z-index:3;background:#000a;color:#fff;border:.15em solid #f0b429;border-radius:2em;padding:.4em .9em;font-size:1.1em;font-weight:700}
 </style></head><body>
 <div id="app">
 <div class="scr on" id="title"><div id="tp"></div><div class="logo big">LAV <b>KO</b></div><p>JEU DE COMBAT EN CAGE</p><div style="flex:1"></div>
@@ -324,4 +330,12 @@ addEventListener('keydown',ev=>{const k=ev.key.length==1?ev.key.toLowerCase():ev
 function tick(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(cur=='fight'&&p){if(!paused)upd(dt);draw()}requestAnimationFrame(tick)}requestAnimationFrame(tick);
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(n=='title')show('title');else if(n=='h')ent(1,0,0);else if(n=='r')ent(0,0,0);else if(b.textContent.includes('TOURNOI'))ent(1,1,0);else if(b.textContent.includes('ENTRA'))ent(0,0,1);else showSet()});
 $('#tp').innerHTML=[1,4,19].map((k,j)=>`<img class="${j==1?'c':''}" src="${PT[k]}">`).join('');bind($('#bt'),()=>inp.q.push('t'));document.addEventListener('pointerdown',ev=>{const el=ev.target.closest&&ev.target.closest('button,.t,.rc,#js');if(!el)return;el.classList.remove('pr');void el.offsetWidth;el.classList.add('pr');try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}},true);['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>setTimeout(()=>document.querySelectorAll('.pr').forEach(x=>x.classList.remove('pr')),160),true));$('#pz').onclick=pauseGame;document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});$('#ex').onclick=()=>{$('#ov').style.display='none';show('title')};$('#snd').onclick=()=>{mute=!mute;$('#snd').textContent=mute?'🔇':'🔊'};
+
+try{if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}catch(e){}
+let dip=null;const isStandalone=()=>{try{return matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone}catch(e){return false}};
+function showInstall(){const d=$('#set');d.style.display='flex';d.innerHTML='<h2>INSTALLER LE JEU</h2><div style="width:90%;font-size:.9em;line-height:1.7;font-weight:600">1. Appuie sur le bouton <b>Partager</b> (le carré avec une flèche) de Safari.<br>2. Choisis <b>« Sur l’écran d’accueil »</b>.<br>3. Appuie sur <b>Ajouter</b>.<br><br>Le jeu s’ouvrira ensuite en plein écran, comme une application.</div><button class="b" id="sx">OK</button>';$('#sx').onclick=()=>d.style.display='none'}
+function instBtn(){if(isStandalone()||$('#inst'))return;const b=document.createElement('button');b.id='inst';b.textContent='📲 INSTALLER';b.onclick=()=>{if(dip){dip.prompt();dip.userChoice.finally(()=>{dip=null;b.remove()})}else showInstall()};$('#title').appendChild(b)}
+addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();dip=ev;instBtn()});
+addEventListener('appinstalled',()=>{const b=$('#inst');if(b)b.remove()});
+try{if(/iphone|ipad|ipod/i.test(navigator.userAgent))addEventListener('load',instBtn)}catch(e){}
 </script></body></html>
